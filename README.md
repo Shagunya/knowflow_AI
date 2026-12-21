@@ -1,310 +1,214 @@
 KnowFlow AI
 
-AI-Powered Organizational Memory and Knowledge Management System
+An AI-Powered Organizational Memory and Knowledge Management System
 
-1. Project Overview
+KnowFlow AI is a Django-based organizational memory and knowledge management platform designed to capture, organize, preserve, and share institutional knowledge. It helps employees access valuable information contributed by experienced team members through a centralized, searchable knowledge base.
 
-KnowFlow AI is an AI-powered organizational memory and knowledge management system developed using Python and Django. It helps organizations preserve, manage, and retrieve valuable institutional knowledge contributed by experienced employees.
+The AI assistant provides answers exclusively from approved organizational knowledge, helping employees find reliable information while reducing knowledge loss and repeated queries.
 
-Employees can upload organizational documents, Standard Operating Procedures (SOPs), company policies, process instructions, meeting summaries, decisions, and FAQs. Other employees can retrieve this information by asking questions in natural language through an AI-powered assistant.
+---
 
-The system uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from approved organizational knowledge and generate answers with source references.
+📥 Download the Project
 
-The main objective of KnowFlow AI is to prevent organizational knowledge loss and make previously documented employee knowledge accessible to everyone with the appropriate permissions.
+The complete project is available directly in this repository as "NextGenAI.zip".
 
-2. Project Objectives
+You do not need to download or clone the entire repository.
 
-- Preserve valuable knowledge contributed by experienced employees.
-- Provide centralized organizational knowledge storage.
-- Enable natural-language knowledge retrieval.
-- Reduce knowledge loss when experienced employees leave.
-- Improve employee onboarding and knowledge sharing.
-- Provide accurate answers with document references.
-- Ensure secure, department-based knowledge access.
-- Prevent AI-generated answers from containing unsupported organizational information.
+Follow these steps:
 
-3. Technology Stack
+1. Open this GitHub repository.
+2. Locate the "NextGenAI.zip" file.
+3. Click the ZIP file.
+4. Click the Download option.
+5. Extract the downloaded ZIP file on your computer.
+6. Open the extracted project folder in Visual Studio Code.
+
+You can then follow the installation instructions below to run the project locally.
+
+---
+
+🎯 Project Objectives
+
+- Preserve valuable organizational knowledge and employee experience.
+- Provide a centralized platform for storing and managing knowledge.
+- Help new employees learn from experienced employees.
+- Make organizational information easy to search and access.
+- Ensure that only approved and authorized information is used by the AI assistant.
+- Reduce dependency on individual employees for repeated information.
+- Improve knowledge sharing and organizational productivity.
+
+---
+
+🛠️ Technology Stack
 
 Component| Technology
 Backend| Python, Django
-Frontend| HTML5, CSS3, JavaScript
-UI Framework| Bootstrap 5
+Frontend| HTML, CSS, JavaScript
 Database| SQLite
-Database Management| Django ORM
-AI Provider| OpenRouter API
-AI Model| openai/gpt-oss-120b:free
-AI Architecture| Retrieval-Augmented Generation (RAG)
-Semantic Search| Embeddings and Cosine Similarity
-Fallback Search| Keyword-Based Retrieval
-PDF Processing| pypdf
-DOCX Processing| python-docx
-Authentication| Django Authentication
+AI Integration| OpenRouter API
+AI Model| "openai/gpt-oss-120b:free"
+Document Processing| PDF, DOCX, TXT
+Knowledge Retrieval| Keyword Search and Semantic Retrieval
+Development Environment| Visual Studio Code
 
-4. Main Features
+---
 
-4.1 Authentication and User Management
+✨ Main Features
 
-- Secure employee login and logout.
-- Administrator-controlled employee registration.
-- User profiles.
-- Department management.
+1. User Authentication and Role Management
+
+- Secure user registration and login.
 - Role-based access control.
-- Password management.
+- Different permissions for administrators, experienced employees, and new employees.
 
-4.2 Employee Dashboard
+2. Knowledge Contribution
 
-- Personalized welcome dashboard.
-- Total knowledge documents.
-- Approved knowledge statistics.
-- Recent contributions.
-- Recent AI questions.
-- Frequently accessed documents.
-- Unanswered questions.
-- Quick access to the AI assistant.
+- Employees can contribute organizational knowledge.
+- Upload documents and share important information.
+- Organize knowledge by department and category.
+- Maintain a structured knowledge repository.
 
-4.3 Knowledge Contribution
+3. Document Management
 
-Employees can contribute organizational knowledge through:
+- Support for PDF, DOCX, and TXT documents.
+- Extract text from uploaded documents.
+- Store and organize document content.
+- Manage document approval status.
 
-- PDF documents.
-- DOCX documents.
-- TXT documents.
-- Text-based knowledge.
-- Standard Operating Procedures (SOPs).
-- Process instructions.
-- Organizational decisions.
-- Meeting summaries.
-- Frequently Asked Questions (FAQs).
+4. Knowledge Approval Workflow
 
-Each knowledge submission includes a title, description, category, department, knowledge type, content, contributor, creation date, and approval status.
+- Administrators can review submitted knowledge.
+- Approve or reject knowledge contributions.
+- Only approved knowledge is available to the AI assistant.
+- Maintain reliable and controlled organizational information.
 
-4.4 Document Processing
+5. AI-Powered Knowledge Assistant
 
-- PDF, DOCX, and TXT text extraction.
-- Document validation.
-- Text cleaning and processing.
-- Intelligent text chunking.
-- Embedding generation when configured.
-- Knowledge chunk storage.
-- Document processing status tracking.
-- Processing error handling and retry functionality.
+- Employees can ask questions in natural language.
+- Retrieve relevant information from approved organizational knowledge.
+- Generate responses using the configured OpenRouter model when available.
+- Display relevant source document references.
+- Support follow-up questions through fresh knowledge retrieval.
+- Avoid generating unsupported or fabricated information.
 
-4.5 Knowledge Approval
+6. Knowledge Library
 
-Administrators can:
+- Browse approved organizational knowledge.
+- Search documents and information.
+- Access relevant knowledge based on user permissions.
 
-- View pending submissions.
-- Review document contents.
-- Approve or reject submissions.
-- Provide rejection reasons.
-- Review contributor information.
-- View approval history.
-- Archive outdated knowledge.
+7. Dashboard and Analytics
 
-Only approved knowledge is available for general organizational search and AI-generated answers.
+- View knowledge contributions and approval activity.
+- Monitor knowledge usage.
+- Display relevant organizational statistics.
 
-4.6 AI Knowledge Assistant
+8. Notifications and Feedback
 
-- Natural-language question answering.
-- OpenRouter API integration.
-- Retrieval-Augmented Generation (RAG).
-- Source document references.
-- Relevant section references.
-- Follow-up conversations.
-- Conversation history.
-- Unanswered question tracking.
-- Answer feedback.
+- Notify users about relevant knowledge activities.
+- Collect feedback on AI-generated answers.
+- Help administrators monitor knowledge quality.
 
-4.7 Knowledge Library
+---
 
-- Search organizational knowledge.
-- Filter by category.
-- Filter by department.
-- Filter by knowledge type.
-- Sort and paginate results.
-- View document details.
-- View contributor information.
-- Access document version history.
-- Archive knowledge.
+🤖 AI Integration – OpenRouter
 
-4.8 Analytics
+KnowFlow AI uses OpenRouter to connect to the configured language model.
 
-Administrator analytics include:
+Configured model: "openai/gpt-oss-120b:free"
 
-- Total employees.
-- Total knowledge submissions.
-- Approved documents.
-- Pending documents.
-- Total AI questions.
-- Most searched categories.
-- Most accessed knowledge.
-- Unanswered questions.
-- Poorly rated answers.
-- Department contribution statistics.
+API endpoint:
+"https://openrouter.ai/api/v1/chat/completions"
 
-4.9 Notifications
+Environment Configuration
 
-- Submission received.
-- Knowledge approved.
-- Knowledge rejected.
-- Knowledge updated.
-- Administrative announcements.
-
-4.10 Feedback System
-
-Employees can provide feedback on AI-generated answers:
-
-- Helpful.
-- Not helpful.
-- Report incorrect answer.
-- Suggest improvement.
-
-5. AI Integration – OpenRouter
-
-KnowFlow AI uses OpenRouter as its external AI provider.
-
-Configured AI Model: "openai/gpt-oss-120b:free"
-
-API Endpoint: "https://openrouter.ai/api/v1/chat/completions"
-
-API Configuration
-
-Create an OpenRouter API key:
-
-https://openrouter.ai/keys
-
-Add the following configuration to your ".env" file:
+Create a ".env" file in the project root directory and add:
 
 OPENROUTER_API_KEY=your_openrouter_api_key
 OPENROUTER_MODEL=openai/gpt-oss-120b:free
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 
-The API key must be stored securely in environment variables and must never be hardcoded into the application source code.
+Replace "your_openrouter_api_key" with your own OpenRouter API key.
 
-AI Knowledge Retrieval Workflow
-
-1. The employee submits a question.
-2. The system identifies the employee's department and access permissions.
-3. The system searches approved organizational knowledge.
-4. Relevant document chunks are retrieved.
-5. Retrieval relevance is calculated.
-6. The system checks whether sufficient supporting information exists.
-7. Retrieved context is sent to OpenRouter.
-8. The configured AI model generates an answer using the retrieved knowledge.
-9. The answer is displayed with relevant source references.
-10. Follow-up questions trigger knowledge retrieval again.
+Important: Never hardcode your API key in the source code or upload it to GitHub.
 
 Strict Organizational Knowledge Policy
 
-The AI assistant must answer exclusively using approved organizational knowledge contributed by employees and stored in the database.
+The AI assistant is designed to answer questions using only approved organizational knowledge contributed by employees.
 
-The AI must not:
+The following rules apply:
 
-- Use general pretrained knowledge to fill missing organizational information.
-- Invent company policies or procedures.
-- Guess employee responsibilities or approval authorities.
-- Use external websites to answer organizational questions.
-- Present unsupported assumptions as documented facts.
-- Treat previous AI-generated answers as independent knowledge sources.
+1. Only approved knowledge and documents can be used as answer sources.
+2. Pending, rejected, and archived knowledge must not be used.
+3. User permissions and department-level access restrictions must be respected.
+4. Every new question, including follow-up questions, must retrieve relevant approved knowledge again.
+5. Previous AI-generated answers must not be treated as independent knowledge sources.
+6. Answers should include references to the relevant source documents and sections.
+7. Conflicting information must be identified and presented transparently.
+8. The assistant must not invent information or use unrelated external knowledge to fill gaps.
 
-If the approved knowledge base does not contain sufficient information, the assistant must respond:
+Response When Information Is Unavailable
 
-"I couldn't find this information in the approved organizational knowledge base. Please contact the relevant department or ask a knowledge administrator to provide the required information."
+If the approved organizational knowledge base does not contain sufficient information, the assistant must respond with:
 
-Every factual organizational answer must be supported by retrieved knowledge.
+«I couldn't find this information in the approved organizational knowledge base. Please contact the relevant department or ask a knowledge administrator to provide the required information.»
 
-Core Principle: NO APPROVED SOURCE = NO ORGANIZATIONAL ANSWER.
+The system should not generate an unsupported answer simply because a user asks a question.
 
-Source References
+Retrieval Without API Credentials
 
-AI-generated answers should display:
+OpenRouter credentials are required for AI-generated responses.
 
-- Source document title.
-- Relevant document section.
-- Supporting information.
-- Knowledge category.
-- Department, where the employee is authorized to view it.
+When API credentials are unavailable, the application should still support keyword-based retrieval and display relevant approved knowledge rather than pretending to generate an AI response.
 
-Follow-up Questions
+Semantic retrieval and embeddings can be used when configured, with keyword retrieval available as a fallback.
 
-The system maintains conversation history to understand follow-up questions.
+---
 
-However, every new question must retrieve supporting information from approved organizational knowledge again.
-
-Previous AI-generated responses must never become independent sources of organizational truth.
-
-Fallback Mode
-
-If the OpenRouter API key is unavailable:
-
-- The application continues running.
-- Keyword-based retrieval searches actual approved database records.
-- Relevant organizational information is displayed.
-- Source references remain available.
-- The system explains that OpenRouter configuration is required for AI-generated answers.
-- No fabricated AI responses are provided.
-
-6. User Roles
-
-KnowFlow AI supports three primary roles:
+👥 User Roles
 
 Role| Responsibilities
-Administrator| Manage employees, departments, knowledge approvals, analytics, and notifications.
-Knowledge Contributor| Submit organizational knowledge and manage permitted contributions.
-Knowledge Seeker| Search approved knowledge and interact with the AI assistant.
+Administrator| Manage users, review contributions, approve or reject knowledge, and monitor the system.
+Experienced Employee| Contribute organizational knowledge, documents, and practical experience.
+New Employee| Search approved knowledge and ask questions using the AI assistant.
 
-Employees can have both contributor and seeker permissions.
+---
 
-Department-based permissions are enforced through Django backend logic.
+🗄️ Database and Core Modules
 
-7. Database Models
+The application uses SQLite as its default database.
 
-The application uses SQLite and Django ORM.
+Core data modules include:
 
-The main database models include:
+- User: User accounts, roles, and permissions.
+- Department: Organizational department information.
+- Knowledge: Employee-contributed organizational knowledge.
+- Document: Uploaded documents and extracted content.
+- Approval: Knowledge review and approval status.
+- Chat History: User questions and assistant responses.
+- Feedback: User feedback on generated answers.
+- Notification: Relevant system notifications.
 
-1. User/Profile
-2. Department
-3. KnowledgeCategory
-4. KnowledgeDocument
-5. KnowledgeChunk
-6. KnowledgeVersion
-7. AIConversation
-8. ChatMessage
-9. KnowledgeFeedback
-10. ApprovalRecord
-11. Notification
-12. SearchLog
+---
 
-The models include appropriate relationships, primary keys, foreign keys, timestamps, status fields, validation, and database constraints.
+🔐 Security and Access Control
 
-Document embeddings are stored in SQLite when configured. No separate vector database is required.
+KnowFlow AI follows essential security practices:
 
-8. Security
+- Authentication for protected application features.
+- Role-based access permissions.
+- Department-level knowledge access restrictions.
+- Controlled knowledge approval workflows.
+- Secure handling of API credentials through environment variables.
+- Restriction of AI retrieval to approved and authorized knowledge.
 
-The application implements:
+---
 
-- Django authentication.
-- Role-based access control.
-- CSRF protection.
-- Secure password storage.
-- File validation.
-- Restricted document access.
-- User-specific conversation ownership.
-- Environment-based API credentials.
-- Input validation.
-- Administrative audit records.
-- Department-based knowledge restrictions.
+📁 Project Structure
 
-Confidential knowledge is filtered according to employee permissions before retrieval and AI processing.
+The project follows a Django application structure. The main components include:
 
-Uploaded documents are treated as reference data and cannot override the AI system instructions.
-
-API keys are never exposed to frontend JavaScript.
-
-9. Project Structure
-
-knowflow_ai/
+KnowFlow-AI/
 │
 ├── manage.py
 ├── requirements.txt
@@ -314,239 +218,153 @@ knowflow_ai/
 ├── config/
 │   ├── settings.py
 │   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
+│   └── ...
 │
-├── accounts/
-│   ├── models.py
-│   ├── views.py
-│   ├── forms.py
-│   ├── urls.py
-│   └── admin.py
-│
-├── knowledge/
-│   ├── models.py
-│   ├── views.py
-│   ├── forms.py
-│   ├── urls.py
-│   ├── document_processor.py
-│   └── services.py
-│
-├── assistant/
-│   ├── models.py
-│   ├── views.py
-│   ├── urls.py
-│   ├── ai_service.py
-│   ├── retrieval.py
-│   └── embeddings.py
-│
-├── analytics/
-│   ├── views.py
-│   ├── urls.py
-│   └── services.py
-│
-├── notifications/
-│   ├── models.py
-│   ├── views.py
-│   └── urls.py
+├── apps/
+│   ├── accounts/
+│   ├── knowledge/
+│   ├── documents/
+│   ├── chatbot/
+│   ├── analytics/
+│   └── notifications/
 │
 ├── templates/
 ├── static/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
 ├── media/
-└── tests/
+└── ...
 
-Additional files and modules may be included when required.
+Note: The structure above illustrates the main project components. Actual folder names may vary depending on the project implementation.
 
-10. Installation and Setup
+---
 
-Follow these steps to run KnowFlow AI locally using Visual Studio Code.
+⚙️ Installation and Setup
 
-Prerequisites
+Follow these steps to run KnowFlow AI locally.
 
-- Python 3.10 or newer, compatible with project dependencies.
-- Visual Studio Code.
-- Git (optional).
+Step 1: Download and Extract
 
-Step 1: Open the Project
+Download "NextGenAI.zip" directly from this GitHub repository and extract it.
 
-Open the KnowFlow AI project folder in Visual Studio Code.
+Open the extracted project folder in Visual Studio Code.
 
-Open the integrated terminal:
+Step 2: Open the Terminal
 
-"Terminal → New Terminal"
+Open the VS Code terminal:
 
-Step 2: Create a Virtual Environment
+Terminal → New Terminal
+
+Step 3: Create a Virtual Environment
 
 python -m venv .venv
 
-Step 3: Activate the Virtual Environment
+Step 4: Activate the Virtual Environment
 
 Windows:
 
 .venv\Scripts\activate
 
-macOS/Linux:
-
-source .venv/bin/activate
-
-Step 4: Install Dependencies
+Step 5: Install Dependencies
 
 pip install -r requirements.txt
 
-Step 5: Configure Environment Variables
+Step 6: Configure Environment Variables
 
-Copy the example environment file.
-
-Windows:
+Copy ".env.example" to ".env":
 
 copy .env.example .env
 
-macOS/Linux:
-
-cp .env.example .env
-
-Add your OpenRouter API key to ".env":
-
-OPENROUTER_API_KEY=your_openrouter_api_key
-OPENROUTER_MODEL=openai/gpt-oss-120b:free
-OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-
-Step 6: Create Database Migrations
-
-python manage.py makemigrations
+Add your OpenRouter API key and configuration to the ".env" file.
 
 Step 7: Apply Database Migrations
 
+python manage.py makemigrations
 python manage.py migrate
 
-Step 8: Create an Administrator Account
-
-python manage.py createsuperuser
-
-Follow the instructions to create your administrator account.
-
-Step 9: Load Demonstration Data
+Step 8: Create Demo Data
 
 python manage.py seed_demo
 
-This command loads demonstration departments, employee accounts, and organizational knowledge records if the seed command is included in the project.
+If you prefer to create an administrator account manually, run:
 
-Step 10: Start the Development Server
+python manage.py createsuperuser
+
+Step 9: Start the Development Server
 
 python manage.py runserver
 
-Step 11: Open the Application
+Step 10: Open the Application
 
-Visit:
+Visit the following URL in your browser:
 
 http://127.0.0.1:8000/
 
-11. Demonstration Credentials
+---
 
-The following credentials are configured for the demonstration environment:
+🔑 Demonstration Login Credentials
 
-User Role| Username| Password
-Administrator| admin| Admin123!
-Experienced Employee| employee| Employee123!
-New Employee| newemployee| NewEmployee123!
+The following demonstration credentials are listed in the original project README:
 
-These credentials are intended for local demonstration only.
+Role| Username| Password
+Administrator| "admin"| "Admin123!"
+Experienced Employee| "employee"| "Employee123!"
+New Employee| "newemployee"| "NewEmployee123!"
 
-Change demonstration passwords before using the application in a shared or production environment.
+These credentials are intended for local demonstration. Change default passwords before using the application in a real environment.
 
-12. Hackathon Demonstration Workflow
+---
 
-The following scenario demonstrates the main purpose of KnowFlow AI:
+🧪 Testing
 
-1. An experienced employee logs in.
-2. The employee uploads an onboarding document.
-3. The administrator reviews the submission.
-4. The administrator approves the document.
-5. A new employee logs in.
-6. The new employee asks: "How do I complete my onboarding process?"
-7. KnowFlow AI searches the approved organizational knowledge base.
-8. Relevant document sections are retrieved.
-9. OpenRouter generates an answer using the retrieved information.
-10. The answer displays the source document and relevant section.
-11. The employee asks a follow-up question.
-12. The system retrieves supporting knowledge again.
-13. The administrator reviews contributions and AI question analytics.
+Run the following commands to check the Django application and execute its tests:
 
-All demonstration answers must be generated dynamically from actual approved database records rather than hardcoded chatbot responses.
-
-13. Testing
-
-Run the following commands to verify the application.
-
-Django System Check
+Check project configuration:
 
 python manage.py check
 
-Create Migrations
+Check migrations:
 
 python manage.py makemigrations
 
-Apply Migrations
+Apply migrations:
 
 python manage.py migrate
 
-Run Automated Tests
+Run application tests:
 
 python manage.py test
 
-Testing Coverage
+---
 
-The application should be tested for:
+🔄 Typical Application Workflow
 
-- Authentication and user permissions.
-- Document uploads.
-- PDF, DOCX, and TXT processing.
-- Knowledge approval and rejection.
-- Exclusion of pending, rejected, and archived documents.
-- Database storage.
-- Keyword retrieval.
-- Semantic retrieval.
-- Source citations.
-- OpenRouter configuration.
-- Exact AI model selection.
-- API key loading.
-- Unsupported question handling.
-- Follow-up conversation grounding.
-- Department restrictions.
-- Conversation history.
-- Feedback.
-- Analytics.
-- Notifications.
-- API failure handling.
-- Missing API fallback.
+1. An employee logs into KnowFlow AI.
+2. An experienced employee contributes organizational knowledge or uploads a document.
+3. An administrator reviews the contribution.
+4. The administrator approves or rejects the submitted knowledge.
+5. Approved knowledge becomes available for authorized retrieval.
+6. A new employee asks a question through the AI assistant.
+7. The system retrieves relevant approved knowledge.
+8. The assistant responds using the retrieved evidence and provides source references.
+9. If sufficient evidence is unavailable, the assistant displays the predefined unavailable-information response.
 
-External API calls should be mocked during automated testing so the test suite does not require a real OpenRouter API key.
+---
 
-Only report tests as successful after actually executing them.
+🌟 Key Project Principles
 
-14. Important Project Principles
+- Knowledge Preservation: Capture and retain valuable employee experience.
+- Knowledge Sharing: Make organizational knowledge accessible to authorized employees.
+- Reliability: Use approved organizational information as the basis for answers.
+- Transparency: Provide references to supporting knowledge sources.
+- Security: Respect user roles and department permissions.
+- Accuracy: Avoid unsupported answers and fabricated information.
+- Scalability: Provide a foundation for expanding organizational knowledge management.
 
-1. Organizational knowledge is the single source of truth.
-2. Only approved knowledge is available for general retrieval.
-3. Every factual AI answer must be supported by retrieved evidence.
-4. Confidential knowledge must respect department permissions.
-5. Previous AI responses cannot replace original organizational sources.
-6. Unsupported questions must be acknowledged rather than guessed.
-7. Original uploaded documents must be preserved.
-8. Employee conversations must remain private.
-9. Administrative actions must be recorded.
-10. AI-generated answers must include source references.
+---
 
-15. Conclusion
+📌 Conclusion
 
-KnowFlow AI transforms organizational knowledge into a centralized, searchable, and intelligent memory system.
+KnowFlow AI aims to transform individual employee experience into accessible organizational knowledge.
 
-It enables experienced employees to preserve their knowledge and helps other employees retrieve important organizational information through natural-language questions.
+By combining structured knowledge management, document processing, approval workflows, and AI-powered retrieval, the platform helps organizations preserve valuable information and make it available to employees when they need it.
 
-By combining Django, SQLite, document processing, Retrieval-Augmented Generation, and OpenRouter AI, KnowFlow AI provides a practical solution for organizational knowledge preservation and sharing.
-
-KnowFlow AI – Preserve Knowledge. Connect Employees. Eliminate Knowledge Loss.
+KnowFlow AI – Turning Organizational Knowledge into Collective Intelligence.
