@@ -19,11 +19,11 @@ Follow these steps:
 1. Open this GitHub repository.
 2. Locate the "NextGenAI.zip" file.
 3. Click the ZIP file.
-4. Click the Download option.
+4. Select the Download option.
 5. Extract the downloaded ZIP file on your computer.
 6. Open the extracted project folder in Visual Studio Code.
 
-You can then follow the installation instructions below to run the project locally.
+After extracting the project, follow the installation instructions below.
 
 ---
 
@@ -118,6 +118,7 @@ KnowFlow AI uses OpenRouter to connect to the configured language model.
 Configured model: "openai/gpt-oss-120b:free"
 
 API endpoint:
+
 "https://openrouter.ai/api/v1/chat/completions"
 
 Environment Configuration
@@ -233,70 +234,118 @@ KnowFlow-AI/
 ├── media/
 └── ...
 
-Note: The structure above illustrates the main project components. Actual folder names may vary depending on the project implementation.
+Note: This is an illustrative structure. Actual folder names may vary depending on the project implementation.
 
 ---
 
 ⚙️ Installation and Setup
 
-Follow these steps to run KnowFlow AI locally.
+Follow these steps to run KnowFlow AI on your local computer.
 
-Step 1: Download and Extract
+Step 1: Download and Extract the Project
 
-Download "NextGenAI.zip" directly from this GitHub repository and extract it.
+1. Download "NextGenAI.zip" directly from this GitHub repository.
+2. Extract the ZIP file.
+3. Open the extracted project folder in Visual Studio Code.
 
-Open the extracted project folder in Visual Studio Code.
+Step 2: Open the VS Code Terminal
 
-Step 2: Open the Terminal
-
-Open the VS Code terminal:
+In Visual Studio Code, select:
 
 Terminal → New Terminal
 
+Make sure the terminal is opened in the project directory containing "manage.py".
+
 Step 3: Create a Virtual Environment
 
-python -m venv .venv
+Create a Python virtual environment using:
+
+python -m venv venv
+
+This creates an isolated environment named "venv" for the project dependencies.
 
 Step 4: Activate the Virtual Environment
 
-Windows:
+Choose the command for your operating system.
 
-.venv\Scripts\activate
+Windows (Command Prompt):
 
-Step 5: Install Dependencies
+venv\Scripts\activate
 
-pip install -r requirements.txt
+Windows (PowerShell):
+
+.\venv\Scripts\Activate.ps1
+
+Linux / macOS:
+
+source venv/bin/activate
+
+After successful activation, you should see "(venv)" at the beginning of your terminal prompt.
+
+Important: Always activate the virtual environment before installing dependencies or running the project.
+
+Step 5: Install All Required Dependencies
+
+After activating the virtual environment, execute the following command in the VS Code terminal to install all required packages:
+
+pip install "Django>=5.1,<6.2" "python-dotenv>=1.0" "requests>=2.32" "pypdf>=5.0" "python-docx>=1.1"
+
+Wait until all packages are installed successfully.
 
 Step 6: Configure Environment Variables
 
-Copy ".env.example" to ".env":
+Copy the example environment file:
+
+Windows:
 
 copy .env.example .env
 
-Add your OpenRouter API key and configuration to the ".env" file.
+Linux / macOS:
+
+cp .env.example .env
+
+Open the ".env" file and configure your OpenRouter API credentials:
+
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=openai/gpt-oss-120b:free
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+
+Replace the placeholder with your actual API key.
+
+If you do not have an API key, the application can still use its keyword-based retrieval fallback, provided that this functionality is configured in the project.
 
 Step 7: Apply Database Migrations
+
+Run the following commands:
 
 python manage.py makemigrations
 python manage.py migrate
 
+These commands prepare and initialize the database.
+
 Step 8: Create Demo Data
+
+If the project includes the demo data management command, execute:
 
 python manage.py seed_demo
 
-If you prefer to create an administrator account manually, run:
+Alternatively, create an administrator account manually:
 
 python manage.py createsuperuser
 
-Step 9: Start the Development Server
+Step 9: Run the Project
+
+Start the Django development server:
 
 python manage.py runserver
 
 Step 10: Open the Application
 
-Visit the following URL in your browser:
+Open your browser and visit:
 
 http://127.0.0.1:8000/
+
+Your KnowFlow AI application should now be accessible locally.
 
 ---
 
@@ -315,7 +364,7 @@ These credentials are intended for local demonstration. Change default passwords
 
 🧪 Testing
 
-Run the following commands to check the Django application and execute its tests:
+Run the following commands to check the Django application and execute its tests.
 
 Check project configuration:
 
